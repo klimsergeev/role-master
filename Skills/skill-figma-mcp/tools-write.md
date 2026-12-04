@@ -110,6 +110,32 @@ mcp__figma__use_figma с fileKey="abc123", code="figma.createRectangle()", descr
 
 ---
 
+## Скрипты use_figma: приёмы Plugin API [R]
+
+Приёмы, без которых скрипт `use_figma` падает с ошибкой или проходит, но даёт не тот результат. Остальные правила Plugin API — в Figma Skill `/figma-use`, который загружается перед каждым вызовом.
+
+1. **Размер в auto layout — после вставки в родителя.** `FILL` в `layoutSizingHorizontal` и `layoutSizingVertical` допустим только у ребёнка auto-layout фрейма. Узел, ещё не вставленный во фрейм, его ребёнком не считается, и присваивание падает с ошибкой `FILL can only be set on children of auto-layout frames`. Поэтому сначала `appendChild`, потом `FILL`:
+
+   ```javascript
+   parent.appendChild(child);
+   child.layoutSizingHorizontal = "FILL";
+   ```
+
+2. **`layoutSizingHorizontal` и `layoutSizingVertical` принимают только `FIXED`, `HUG` и `FILL`.** `AUTO` — значение других свойств фрейма, `primaryAxisSizingMode` и `counterAxisSizingMode`. Здесь `AUTO` отклоняется с ошибкой `Invalid enum value. Expected 'FIXED' | 'HUG' | 'FILL', received 'AUTO'`, а размер «по содержимому» задаётся значением `HUG`. По документации Plugin API `HUG` допустим только у auto-layout фреймов и текстовых узлов, `FILL` — только у детей auto-layout фрейма. Присвоить значение туда, где оно не применяется, — значит получить ошибку
+
+3. **Узел по id — через `getNodeByIdAsync`, а если не нашёлся, спуском по дереву.** В Remote MCP синхронный `figma.getNodeById` вернул `null` для узла, который в файле есть (наблюдение). По документации Plugin API этот метод устарел и бросает исключение при `"documentAccess": "dynamic-page"`. Вместо него нужен `await figma.getNodeByIdAsync(id)`: в сценарии 20 из [workflows.md](workflows.md) он находил узлы по явным id. ЕСЛИ и он вернул `null`, а узел точно существует → спуститься по дереву: найти страницу в `figma.root.children`, сделать её текущей через `await figma.setCurrentPageAsync(page)`, затем идти по `children` вниз — страница, секция, фрейм — до узла с нужным id. Имя страницы и id в примере условные:
+
+   ```javascript
+   const targetPage = figma.root.children.find(p => p.name === "SANDBOX");
+   await figma.setCurrentPageAsync(targetPage);
+   const section = figma.currentPage.children.find(c => c.type === "SECTION");
+   const frame = section.children.find(c => c.id === "80:969");
+   ```
+
+4. **После правки `characters` текст может не отрисоваться.** Скрипт читает новое значение `characters`, но на холсте Figma Desktop и на скриншоте текста не видно (наблюдение, причина не установлена). Текст появляется, если выделить слой кликом в Figma Desktop или закрыть и снова открыть файл. Поэтому правку текста проверяют чтением `characters` в скрипте. Пустой текст на скриншоте сразу после правки ещё не значит, что правка не прошла: в этом случае попросить пользователя выделить слой или переоткрыть файл, а не повторять запись
+
+---
+
 ## generate_figma_design [R]
 
 Захват и конвертация web-страницы или HTML в Figma layers.
