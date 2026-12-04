@@ -4,7 +4,7 @@ description: >
   Процедуры и справочные значения для составления и правки промптов к нейросетям, генерирующим изображения: Midjourney V8, Nano Banana (модели изображений Gemini, приложение Gemini, Gemini API, Google Cloud), GPT Image (Image API, Responses API, ChatGPT Images, Codex), Seedream 5.0 pro и flash (BytePlus, Volcano Engine), Krea 1, Krea 2 и Krea 3. Промпт генерации и правки готового изображения, текст на изображении, входные изображения и референсы стиля, параметры и поля запроса API, версии моделей и поверхности, разбор неудачного результата. Работает с моделью, названной в запросе, модель под задачу не выбирает.
 when_to_use: >
   Пользователь просит промпт для картинки или правку изображения в одной из пяти моделей. Примеры: «промпт для Midjourney», «напиши промпт для картинки», «отредактируй фото в Nano Banana», «промпт для Seedream», «правка в Krea 3», «промпт для GPT Image через API», «почему Midjourney не рисует надпись», «write a Midjourney prompt», «Nano Banana prompt for product photo», «GPT Image edit prompt with mask», «Seedream bbox edit», «Krea 2 style reference».
-version: 1.1.0
+version: 1.2.0
 created: 2026-11-09
 ---
 
