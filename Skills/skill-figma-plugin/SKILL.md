@@ -15,7 +15,7 @@ when_to_use: >
   Примеры: "создай плагин для Figma", "как работает Plugin API",
   "настрой проект для Figma-плагина", "как опубликовать плагин в Figma Community",
   "помоги с UI для плагина Figma".
-version: 1.1.0
+version: 1.2.0
 created: 2026-06-08
 ---
 
@@ -60,7 +60,7 @@ created: 2026-06-08
 | FigJam Plugin | Манипуляция FigJam-файлами | Опционально | `figjam` |
 | Dev Mode Plugin | Инструменты для разработчиков | Опционально | `dev` |
 
-> **Out of scope v1:** Widget API (интерактивные объекты на canvas), плагины для Figma Slides (`slides`) и Figma Buzz (`buzz`). Эти типы существуют, но не покрыты данным скиллом.
+> **Widget API (интерактивные объекты на canvas), плагины для Figma Slides (`slides`) и Figma Buzz (`buzz`)** — тоже часть платформы Figma. Их специфика (например, `useSyncedState`, `usePropertyMenu` у виджетов) в файлах скилла не описана: общие правила архитектуры и Plugin API из скилла применяются, а специфичные части пишутся по документации Figma и в ответе называются как не сверенные по скиллу.
 
 ## Категории плагинов
 
@@ -141,9 +141,7 @@ API-справочник — в [plugin-api.md](plugin-api.md). Паттерны
 - НЕ блокировать main thread длинными циклами — используй batch с yield (setTimeout)
 - НЕ оставлять плагин без кнопки закрытия — всегда предусматривай `figma.closePlugin()`
 - НЕ игнорировать пустую selection — всегда проверяй `figma.currentPage.selection.length`
-- НЕ путать скилл с **skill-figma-mcp** — тот описывает использование Figma _через MCP-серверы_, а этот — _создание плагинов_ для Figma
-- НЕ использовать этот скилл для **Widget API** (useSyncedState, usePropertyMenu) — Widget это отдельная тема, out of scope
-- НЕ использовать этот скилл для специфики **Figma Slides** (`slides`) и **Figma Buzz** (`buzz`) — они существуют как editorType, но не покрыты данным скиллом
+- НЕ выдавать специфику Widget API, Figma Slides и Figma Buzz за сверенную по скиллу
 
 ## Примеры
 
@@ -175,19 +173,8 @@ API-справочник — в [plugin-api.md](plugin-api.md). Паттерны
 
 ## Формат выдачи
 
-При создании плагина по этому скиллу агент выдаёт:
+При создании плагина агент сообщает, вид сообщения — по контексту:
 
-```
-Плагин: [название]
-Тип: [Design Plugin / FigJam Plugin / Dev Mode Plugin]
-UI: [да / нет]
-Файлы:
-  - manifest.json
-  - src/code.ts
-  - src/ui.tsx (если есть UI)
-  - src/types.ts (если есть типизированные сообщения)
-  - package.json
-  - tsconfig.json
-  - esbuild.config.js
-Следующий шаг: [что делать дальше — импорт в Figma, тестирование, публикация]
-```
+- название плагина, его тип (Design Plugin, FigJam Plugin или Dev Mode Plugin) и есть ли UI
+- созданные файлы — например, `manifest.json`, `src/code.ts`, `src/ui.tsx` при UI, `src/types.ts` при типизированных сообщениях, `package.json`, `tsconfig.json`, конфиг бандлера
+- следующий шаг: импорт в Figma, тестирование или публикация

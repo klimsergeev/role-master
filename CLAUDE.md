@@ -99,7 +99,11 @@ The project has no ban on companion files of any type, including executable scri
 
 ## Versioning
 
-SemVer in the `version` field of roles and skills, starting at `1.0.0`; downgrading is forbidden. MAJOR — a change of purpose or contract; MINOR — a new capability, section, example, or a change in default behavior; PATCH — a fix or rewording. The project has no CHANGELOG files and they must not be created — the history is in git. The project does not use git tags.
+SemVer in the `version` field of roles and skills, starting at `1.0.0`; downgrading is forbidden. MAJOR — a change of purpose or contract; MINOR — a new capability, section, example, or a change in default behavior; PATCH — a fix or rewording.
+
+A version counts as released only once it is published, committed and pushed. Until then all edits to a role or skill share one version: take the last released version and raise it once, at the highest level among the edits — ten MINOR edits still raise Y by one, and a MAJOR edit raises X by one and resets Y and Z, whatever comes after it. Count from the released version, not from the version currently in the working copy: after released 1.4.0 the next version is 1.4.1, 1.5.0 or 2.0.0, never 2.1.5. «Downgrading is forbidden» refers to the released version.
+
+The project has no CHANGELOG files and they must not be created — the history is in git. The project does not use git tags.
 
 ## Private contour
 

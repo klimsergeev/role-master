@@ -102,15 +102,15 @@ claude mcp add --transport http --scope user figma https://mcp.figma.com/mcp
 
 ## Формат выдачи
 
-После успешной настройки:
+После успешной настройки сообщить пользователю, вид сообщения — по контексту:
 
-```
-Figma Remote MCP подключён.
+- что Figma Remote MCP подключён
+- пользователя и план из `whoami`
+- доступные инструменты по группам
+- проверочный запрос, например «создай прямоугольник в файле [fileKey]» (требует Edit permission)
 
-Пользователь: [email из whoami]
-Plan: [plan из whoami]
+Группы инструментов Remote-сервера:
 
-Доступные инструменты:
 - Чтение: get_design_context, get_screenshot, get_metadata, get_variable_defs, get_figjam, get_libraries, get_motion_context, download_assets
 - Code Connect: get_code_connect_map, add_code_connect_map, get_code_connect_suggestions, send_code_connect_mappings, get_context_for_code_connect, list_file_components_for_code_connect
 - Создание и запись: use_figma [beta], generate_figma_design, create_new_file, generate_diagram, upload_assets, generate_image (платный — расходует AI-кредиты Figma), export_video, send_code_to_figma
@@ -119,9 +119,6 @@ Plan: [plan из whoami]
 - Генеративные плагины: list_generative_plugins, get_generative_plugin, create_generative_plugin, update_generative_plugin
 - Weave (запуск расходует кредиты Weave): weave_list_tools, weave_get_tool_inputs, weave_run_tool, weave_get_tool_run_output, weave_cancel_tool_run, weave_find_model, weave_run_model, weave_get_model_run_output, weave_upload_asset
 - Служебные: whoami
-
-Проверка: "создай прямоугольник в файле [fileKey]" (требует Edit permission)
-```
 
 Перечень сверен со схемами инструментов Remote-сервера в сессии; состав сервера меняется, поэтому в выдаче пользователю перечисляй то, что пришло в схемах текущей сессии, а не этот список. Наблюдение: инструмента `create_design_system_rules` в схеме Remote-сервера нет. Параметры инструментов, у которых нет карточки в [tools-read.md](tools-read.md) и [tools-write.md](tools-write.md), — по их схемам в сессии.
 

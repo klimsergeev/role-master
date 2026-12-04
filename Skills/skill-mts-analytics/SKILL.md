@@ -13,7 +13,7 @@ when_to_use: >
   создать короткую ссылку МТС, узнать поля CSV-выгрузки, отладить ошибку Data API.
   Примеры: "выгрузи данные из МТС Аналитики", "Data API МТС", "создай задачу экспорта",
   "скачать CSV из МТС", "короткая ссылка МТС".
-version: 2.1.1
+version: 2.2.0
 created: 2026-05-24
 ---
 
@@ -124,15 +124,13 @@ curl -s -o /dev/null -w "%{http_code}" \
 
 ### Шаг 4: Именование файлов выгрузки
 
-Все выгрузки именуются по паттерну: `YYYY-MM-DD-HH-MM-SS-mts_data.csv`.
+Имя и место файла выгрузки берутся из запроса пользователя или соглашений его проекта. ЕСЛИ ни то, ни другое их не задаёт → по умолчанию имя `YYYY-MM-DD-HH-MM-SS-mts_data.csv` в папке `scripts-mts-analytics/result/`, как в шаблоне [python-reference.md](python-reference.md):
 
 ```python
 from datetime import datetime
 timestamp = datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
 filename = f"{timestamp}-mts_data.csv"
 ```
-
-Выгрузки сохраняются в `scripts-mts-analytics/result/`.
 
 ## Механика работы с Python-скриптами
 
@@ -141,7 +139,7 @@ filename = f"{timestamp}-mts_data.csv"
 1. Агент **генерирует скрипт** на основе шаблона из [python-reference.md](python-reference.md), подставляя нужные поля, период и параметры.
 2. Скрипт сохраняется в `scripts-mts-analytics/` проекта пользователя.
 3. Агент запускает скрипт через `python3 scripts-mts-analytics/<script_name>.py`.
-4. Результат сохраняется в `scripts-mts-analytics/result/`.
+4. Результат сохраняется туда, куда указывает шаг 4 рабочего процесса (по умолчанию `scripts-mts-analytics/result/`).
 
 Это лучше, чем хранить .py-файлы в скилле, потому что:
 - Каждая выгрузка уникальна (разные поля, периоды, фильтры)

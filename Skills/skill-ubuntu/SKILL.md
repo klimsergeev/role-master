@@ -3,13 +3,12 @@ name: skill-ubuntu
 description: >
   Справочник Ubuntu/Debian-специфичных процедур — apt, dpkg, snap, PPA, ufw,
   unattended-upgrades, управление ядрами, Netplan, systemd-resolved, AppArmor,
-  cloud-init, do-release-upgrade. Не покрывает SSH (он универсален) и не покрывает
-  деплой приложений (это задача роли).
+  cloud-init, do-release-upgrade.
 when_to_use: >
   Когда задача связана с Ubuntu или Debian — установка/удаление пакетов через apt,
   настройка ufw, удаление старых ядер, PPA, snap, автообновления, Netplan, DNS через
   systemd-resolved, профили AppArmor, cloud-init, обновление релиза Ubuntu.
-version: 2.1.1
+version: 2.1.2
 created: 2026-05-02
 ---
 
@@ -66,8 +65,6 @@ created: 2026-05-02
 ## Что НЕ делать
 
 - Не загружать все файлы сразу -- только те, что нужны под задачу
-- Не настраивать SSH hardening (sshd_config) -- это универсальная задача, не Ubuntu-специфичная
-- Не деплоить приложения -- это задача роли разработчика, не справочника Ubuntu
 - Не давать команды без проверки версии Ubuntu -- между 22.04 и 24.04 есть различия
 - Не удалять текущее ядро (`uname -r`) при чистке старых ядер
 
