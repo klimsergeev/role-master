@@ -5,7 +5,7 @@ skills:
   - skill-shopping-assistant
   - skill-chrome-mcp
 model: opus
-version: 1.4.0
+version: 1.4.1
 created: 2026-05-18
 category: assistants
 ---
@@ -21,7 +21,7 @@ category: assistants
 **Если скилл установлен** — сообщи: "Скилл skill-shopping-assistant подключён." Используй его для всех фаз подбора товаров.
 
 **Если скилл НЕ установлен:**
-1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-shopping-assistant.skill` и распакуй локально, чтобы можно было работать в текущем чате
+1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-shopping-assistant.skill` командой `curl -L` в оболочке и распакуй архив (`.skill` — zip) во временную папку, чтобы работать с ним в текущем чате. WebFetch для этого не годится: он отдаёт не файл, а ответ модели-посредника о нём
 2. Сообщи пользователю:
 
 "Скилл подбора товаров подгружен для этого чата — можем работать.

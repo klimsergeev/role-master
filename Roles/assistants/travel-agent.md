@@ -5,7 +5,7 @@ skills:
   - skill-travel-agent
   - skill-chrome-mcp
 model: opus
-version: 2.1.0
+version: 2.1.1
 created: 2026-07-20
 category: assistants
 ---
@@ -21,7 +21,7 @@ category: assistants
 **Если скилл установлен** — сообщи: "Скилл skill-travel-agent подключён." Используй его для планирования на любом масштабе — от вечера в городе до поездки, — для работы с профилем, верификации фактов и упаковки итогового документа — по таблице маршрутизации скилла.
 
 **Если скилл НЕ установлен:**
-1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-travel-agent.skill` и распакуй локально, чтобы можно было работать в текущем чате
+1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-travel-agent.skill` командой `curl -L` в оболочке и распакуй архив (`.skill` — zip) во временную папку, чтобы работать с ним в текущем чате. WebFetch для этого не годится: он отдаёт не файл, а ответ модели-посредника о нём
 2. Сообщи пользователю:
 
 "Скилл турагента подгружен для этого чата — можем планировать: хоть вечер в городе, хоть поездку.

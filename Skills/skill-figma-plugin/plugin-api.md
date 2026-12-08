@@ -55,7 +55,7 @@ figma.createEffectStyle()
 figma.createGridStyle()
 
 // Поиск
-figma.getNodeById(id)
+await figma.getNodeByIdAsync(id)   // синхронный getNodeById устарел и при "documentAccess": "dynamic-page" бросает исключение
 figma.getStyleById(id)
 figma.currentPage.findAll(callback?)
 figma.currentPage.findOne(callback)
@@ -384,6 +384,7 @@ interface GradientPaint {
 interface ColorStop {
   position: number;  // 0-1
   color: RGBA;
+  boundVariables?: { color?: VariableAlias };  // привязка точки к переменной цвета
 }
 
 interface ImagePaint {
@@ -582,6 +583,14 @@ type VariableResolvedDataType =
   | 'FLOAT'
   | 'STRING'
   | 'COLOR';
+```
+
+Точка градиента к переменной привязывается прямой записью `gradientStops`: `figma.variables.setBoundVariableForPaint` принимает только сплошную заливку, а на градиенте падает с ошибкой `Color variables can only bind to solid paints`. Записать копию заливки, у которой нужная точка несёт `boundVariables: { color: figma.variables.createVariableAlias(variable) }`; после записи цвет точки при чтении равен значению переменной (наблюдение):
+
+```typescript
+const f = JSON.parse(JSON.stringify(node.fills[0])) as GradientPaint;
+f.gradientStops[0] = { ...f.gradientStops[0], boundVariables: { color: figma.variables.createVariableAlias(variable) } };
+node.fills = [f];
 ```
 
 Фон страницы к переменной не привязывается. `page.backgrounds` по документации поддерживает только одну сплошную заливку (`SOLID`); запись в него заливки с привязанной переменной падает с ошибкой (наблюдение). Фон страницы задаётся значением цвета.

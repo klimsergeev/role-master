@@ -134,6 +134,14 @@ mcp__figma__use_figma с fileKey="abc123", code="figma.createRectangle()", descr
 
 4. **После правки `characters` текст может не отрисоваться.** Скрипт читает новое значение `characters`, но на холсте Figma Desktop и на скриншоте текста не видно (наблюдение, причина не установлена). Текст появляется, если выделить слой кликом в Figma Desktop или закрыть и снова открыть файл. Поэтому правку текста проверяют чтением `characters` в скрипте. Пустой текст на скриншоте сразу после правки ещё не значит, что правка не прошла: в этом случае попросить пользователя выделить слой или переоткрыть файл, а не повторять запись
 
+5. **Точка градиента привязывается к переменной прямой записью `gradientStops`, а не хелпером.** `figma.variables.setBoundVariableForPaint` на градиентной заливке падает с ошибкой `Color variables can only bind to solid paints`. Работает запись копии заливки, у которой нужная точка несёт `boundVariables: { color: <алиас> }`; алиас — `figma.variables.createVariableAlias(variable)`. После записи цвет точки при чтении равен значению переменной, а `node.boundVariables.fills` содержит алиас (наблюдение, один файл):
+
+   ```javascript
+   const f = JSON.parse(JSON.stringify(node.fills[0]));
+   f.gradientStops[0] = { ...f.gradientStops[0], boundVariables: { color: figma.variables.createVariableAlias(variable) } };
+   node.fills = [f];
+   ```
+
 ---
 
 ## generate_figma_design [R]

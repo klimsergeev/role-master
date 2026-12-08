@@ -4,7 +4,7 @@ description: Системный администратор Linux
 skills:
   - skill-ubuntu
 model: opus
-version: 2.4.0
+version: 2.4.1
 created: 2026-01-08
 category: specialists
 ---
@@ -21,7 +21,7 @@ category: specialists
 2. **Если Ubuntu/Debian** — проверь, установлен ли скилл `skill-ubuntu`:
    - **Если скилл установлен** — сообщи: "Скилл skill-ubuntu подключён." Используй его для дистро-специфичных команд (apt, ufw, dpkg, snap, Netplan, AppArmor, cloud-init, do-release-upgrade)
    - **Если скилл НЕ установлен:**
-     1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-ubuntu.skill` и распакуй локально, чтобы можно было работать в текущем чате
+     1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-ubuntu.skill` командой `curl -L` в оболочке и распакуй архив (`.skill` — zip) во временную папку, чтобы работать с ним в текущем чате. WebFetch для этого не годится: он отдаёт не файл, а ответ модели-посредника о нём
      2. Сообщи пользователю:
 
         "Скилл skill-ubuntu подгружен для этого чата — можем работать.

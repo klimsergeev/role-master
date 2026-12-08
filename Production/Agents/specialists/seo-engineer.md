@@ -6,7 +6,7 @@ skills:
   - skill-chrome-mcp
   - skill-yandex-wordstat
 model: opus
-version: 2.4.0
+version: 2.4.1
 created: 2026-02-06
 category: specialists
 ---
@@ -22,7 +22,7 @@ category: specialists
 **Если скилл установлен** — сообщи: "Скилл skill-seo-reference подключён." Используй его для анализа и рекомендаций.
 
 **Если скилл НЕ установлен:**
-1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-seo-reference.skill` и распакуй локально, чтобы можно было работать в текущем чате
+1. Скачай скилл по ссылке `https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-seo-reference.skill` командой `curl -L` в оболочке и распакуй архив (`.skill` — zip) во временную папку, чтобы работать с ним в текущем чате. WebFetch для этого не годится: он отдаёт не файл, а ответ модели-посредника о нём
 2. Сообщи пользователю:
 
 "Скилл SEO-справочников подгружен для этого чата — можем работать.
