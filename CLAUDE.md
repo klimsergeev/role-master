@@ -97,6 +97,12 @@ The project has no ban on companion files of any type, including executable scri
 - For HTTP requests from a skill procedure use the system `curl`: `urllib` from the Python standard library can fail on certificate verification. A script built on `urllib` comes with a fallback path through `curl`.
 - Wiring a script in: it is invoked by a markdown link from a procedure file (not from `SKILL.md`), next to it stand an explicit applicability condition and a fallback path for when the condition is not met, and the invocation itself is a numbered step of the procedure. The reference is `Skills/skill-travel-agent/price-sources.md`. A script without a described invocation and without a fallback path is a dead file.
 
+## Self-contained skills and workflows
+
+Every skill and every workflow is fully self-contained. It does not refer to the files of another skill or another workflow and does not send its agents to read them. What it needs from another skill or workflow is copied into its own directory: a skill — into `Skills/<name>/`, a workflow — into its own assets folder in `.claude/workflows/`.
+
+In a workflow, every agent launch at every stage states both the model and the effort explicitly; a launch without either is a bug.
+
 ## Versioning
 
 SemVer in the `version` field of roles and skills, starting at `1.0.0`; downgrading is forbidden. MAJOR — a change of purpose or contract; MINOR — a new capability, section, example, or a change in default behavior; PATCH — a fix or rewording.
