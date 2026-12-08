@@ -1,5 +1,5 @@
 export const meta = {
-    name: 'skillrefine',
+    name: 'auto-skill-refine',
     description: 'Break down a session harvest, research its claims, evaluate the lessons and edit skills, one rollback pass, run report',
     whenToUse: 'Run on a skill-session-harvest digest. args is the path of the harvest file, as a string or as an object { harvestPath }. The run goes to the end without the user; the result names the path of the run report.',
     phases: [
@@ -477,7 +477,7 @@ function buildReport() {
     ];
 
     return [
-        `# Прогон skillrefine: ${harvestName}`,
+        `# Прогон auto-skill-refine: ${harvestName}`,
         '',
         `- Выжимка: \`${harvestPath}\``,
         `- Покрытие: ${harvest.coverage || 'строки покрытия нет'}`,
@@ -498,7 +498,7 @@ function buildReport() {
 
 const harvestPath = (typeof args === 'string' ? args : (args && typeof args.harvestPath === 'string' ? args.harvestPath : '')).trim();
 if (!harvestPath) {
-    throw new Error('skillrefine: args.harvestPath is required: the path of the harvest file.');
+    throw new Error('auto-skill-refine: args.harvestPath is required: the path of the harvest file.');
 }
 const harvestName = harvestPath.slice(harvestPath.lastIndexOf('/') + 1).replace(/\.md$/, '');
 const proposedRunDir = `Updates/Drafts/refine-${harvestName}`;

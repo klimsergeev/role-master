@@ -1,5 +1,5 @@
 export const meta = {
-    name: 'skillmaster',
+    name: 'auto-skill-create',
     description: 'Create, extend or rebuild a skill: questions to the user, framing, audit, research in at most two rounds, plan, writing, one review pass',
     whenToUse: 'A user request to create, extend or rebuild a skill of this project. First call: args is an object with request, what the user said about the skill, and optionally skillName and researchPaths; a plain string is taken as the request. When the result has status questions, show them to the user as a questionnaire and call again with all of nextArgs plus answers, as the result says; otherwise the run has gone to the end.',
     phases: [
@@ -381,7 +381,7 @@ function reviewPathFor(planPath) {
 const input = typeof args === 'string' ? { request: args } : (args && typeof args === 'object' ? args : {});
 const request = typeof input.request === 'string' ? input.request.trim() : '';
 if (!request) {
-    throw new Error('skillmaster: args.request is required: what the user said about the skill.');
+    throw new Error('auto-skill-create: args.request is required: what the user said about the skill.');
 }
 const namedSkill = typeof input.skillName === 'string' ? input.skillName.trim() : '';
 const namedResearch = toList(input.researchPaths !== undefined ? input.researchPaths : input.researchPath);
@@ -390,14 +390,14 @@ const namedResearch = toList(input.researchPaths !== undefined ? input.researchP
 const ANSWERS_SKIPPED = 'skipped';
 const isSecondCall = input.answers !== undefined;
 if (isSecondCall && input.answers !== ANSWERS_SKIPPED && !Array.isArray(input.answers)) {
-    throw new Error('skillmaster: args.answers must be an array of {header, question, answer} or the string "skipped".');
+    throw new Error('auto-skill-create: args.answers must be an array of {header, question, answer} or the string "skipped".');
 }
 
 // args.askedQuestions: the questions the first call returned, carried in nextArgs.
 const askedQuestions = input.askedQuestions === undefined ? [] : input.askedQuestions;
 if (!Array.isArray(askedQuestions) || askedQuestions.some((item) => !item || typeof item !== 'object'
     || typeof item.question !== 'string' || (item.header !== undefined && typeof item.header !== 'string'))) {
-    throw new Error('skillmaster: args.askedQuestions must be an array of {header, question}, as the first call returned it in nextArgs.');
+    throw new Error('auto-skill-create: args.askedQuestions must be an array of {header, question}, as the first call returned it in nextArgs.');
 }
 
 // The same args the second call repeats, without answers.
@@ -602,7 +602,7 @@ if (!isSecondCall) {
                 ...callArgs,
                 askedQuestions: asked.questions.map((item) => ({ header: item.header, question: item.question })),
             },
-            then: 'Show all the questions to the user as one questionnaire, in this order. Then run skillmaster again with all of nextArgs, unchanged, plus answers: an array of {header, question, answer} in the same order, where answer is the label of the chosen option, the labels joined by "; " when several were chosen, or the user\'s own text, and "skipped" for a question the user skipped. When the user skipped the whole questionnaire, pass answers: "skipped".',
+            then: 'Show all the questions to the user as one questionnaire, in this order. Then run auto-skill-create again with all of nextArgs, unchanged, plus answers: an array of {header, question, answer} in the same order, where answer is the label of the chosen option, the labels joined by "; " when several were chosen, or the user\'s own text, and "skipped" for a question the user skipped. When the user skipped the whole questionnaire, pass answers: "skipped".',
         };
     }
     log('No questions to the user: the run goes on in this call.');

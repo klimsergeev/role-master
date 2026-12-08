@@ -1,8 +1,12 @@
 # Role Creator — project instructions
 
-What this project is and the repository map are in [README.md](README.md).
+## Editing this file
 
-Do not record the library's contents as numbers. When you need the actual contents, look with `ls`.
+Any agent that changes this file follows this rule first. Read the whole file before the edit. A new rule is not appended to the end or dropped into the first section that seems to fit: find the place where it belongs by meaning, next to the rules it is closest to, and check that it neither contradicts nor repeats any other rule. If a close rule already exists, extend or rewrite that rule instead of adding a second one. After the edit, read the file again: it stays one coherent whole, with every rule stated once.
+
+## About the project
+
+What this project is and the repository map are in [README.md](README.md).
 
 ## Division of labor — who edits what
 
@@ -13,8 +17,7 @@ This rule takes priority over convenience. The orchestrator coordinates and does
 | Files in `Roles/`, `Roles.private/` | the `role-master` agent |
 | Files in `Skills/`, `Skills.private/` | the `skill-master` agent |
 | Commits, branches, `.gitignore` | the `git-ops` agent |
-| Plans and reviews in `Updates/` for roles and skills | `role-master`, `skill-master` — each for its own artifacts |
-| Other drafts in `Updates/` | the orchestrator directly |
+| Drafts in `Updates/` | the orchestrator directly |
 | `Production/` | nobody by hand — only `publish.sh` |
 
 The orchestrator never edits a role or a skill directly, bypassing the master, and does not treat a task being "simple" as a reason to do it itself.
@@ -85,7 +88,7 @@ The key mechanism is lazy loading. `SKILL.md` stays a thin router: a `## Таб�
 
 Body sections: `Назначение` → `Принципы` → `Таблица маршрутизации` → `Рабочий процесс` → `Что НЕ делать` → `Примеры`. The reference is `Skills/skill-template/`.
 
-**Refer only to files inside the skill's directory.** Avoid references to documents outside it — both relative ones (`../../.claude/rules/...`) and references by name: those documents do not exist in `~/.claude/skills/` or inside the `.skill` archive.
+**Refer only to files inside the skill's directory.** Avoid references to documents outside it — both relative ones (`../../.claude/rules/...`) and references by name: those documents do not exist in `~/.claude/skills/` or inside the `.skill` archive. A skill is fully self-contained: it does not refer to the files of another skill or of a workflow; what it needs from them is copied into `Skills/<name>/`.
 
 ### A skill may contain more than Markdown
 
@@ -97,11 +100,15 @@ The project has no ban on companion files of any type, including executable scri
 - For HTTP requests from a skill procedure use the system `curl`: `urllib` from the Python standard library can fail on certificate verification. A script built on `urllib` comes with a fallback path through `curl`.
 - Wiring a script in: it is invoked by a markdown link from a procedure file (not from `SKILL.md`), next to it stand an explicit applicability condition and a fallback path for when the condition is not met, and the invocation itself is a numbered step of the procedure. The reference is `Skills/skill-travel-agent/price-sources.md`. A script without a described invocation and without a fallback path is a dead file.
 
-## Self-contained skills and workflows
+## Workflows
 
-Every skill and every workflow is fully self-contained. It does not refer to the files of another skill or another workflow and does not send its agents to read them. What it needs from another skill or workflow is copied into its own directory: a skill — into `Skills/<name>/`, a workflow — into its own assets folder in `.claude/workflows/`.
+Every workflow is fully self-contained. It does not refer to the files of a skill or of another workflow and does not send its agents to them for instructions; what it needs from them is copied into its own assets folder in `.claude/workflows/`.
 
-In a workflow, every agent launch at every stage states both the model and the effort explicitly; a launch without either is a bug.
+Every agent launch at every stage of a workflow states both the model and the effort explicitly; a launch without either is a bug.
+
+Every workflow is named with the prefix `auto-`: the script file `.claude/workflows/auto-<name>.js` and `meta.name` `auto-<name>`.
+
+A session runs a workflow in the version that was loaded when the session started; later edits to its files are not picked up. After any change to a workflow, do not run it in the same session — it is run only in a new session.
 
 ## Versioning
 
@@ -121,11 +128,9 @@ Caution: `Production/env/` with the tokens is covered in `.gitignore` not by a d
 
 ## Git
 
-- Commit and push **only on an explicit instruction** in the task.
 - Conventional Commits (`feat:`, `fix:`) are not used in the project.
 - The header is built as `<artifact> <version>: <what changed>`. Do not trim it to 50/72 characters — completeness of the list matters more.
 - A commit covering several artifacts has a body: a bulleted list of the changes.
-- **Do not add a `Co-Authored-By` trailer** — not for Claude, not for any other model, not in your own commits, not in prompts for `git-ops`. Only on the user's explicit request.
 - Put changes in `Roles/`/`Skills/` into one commit together with the `publish.sh` result in `Production/`.
 - We work directly in `main`; do not create a branch without an explicit request. The remote is `git@github.com:klimsergeev/role-master.git`.
 - The repository has no git hooks: no convention is checked automatically.
@@ -145,5 +150,4 @@ Name plans `plan-<short-name>.md`, one plan per task.
 
 ## General
 
-- Answer in Russian if the task is in Russian.
 - Do not create files outside the project's working directory (the exception is the `publish.sh` destinations).
