@@ -89,11 +89,12 @@
 
 ### Из Figma-макета
 
-1. `get_design_context` узла — цвета, шрифты, размеры, отступы. Метод — figma (точно)
-2. `get_screenshot` узла — общее впечатление и проверка ролей цветов
-3. Картинка узла для доски — `download_assets` (раздел «Узел Figma и файлы пользователя» в [reference-capture.md](reference-capture.md))
+1. Загрузить скилл Figma `figma-design-to-code` — описание `get_design_context` требует этого до первого вызова; ЕСЛИ скилла нет среди скиллов агента → прочитать ресурс сервера Figma `skill://figma/figma-design-to-code/SKILL.md`
+2. `get_design_context` узла — цвета, шрифты, размеры, отступы; скриншот узла приходит в том же ответе — по нему общее впечатление и проверка ролей цветов. Метод — figma (точно)
+3. ЕСЛИ скриншота в ответе нет → `get_screenshot` узла
+4. Картинка узла для доски — `download_assets` (раздел «Узел Figma и файлы пользователя» в [reference-capture.md](reference-capture.md))
 
-Ограничения: нужна ссылка с fileKey и nodeId; лимиты вызовов — в skill-figma-mcp.
+Ограничения: нужна ссылка с fileKey и nodeId.
 
 ### Из изображения
 

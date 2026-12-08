@@ -237,4 +237,4 @@ markdown_extensions:
 
 ## FigJam
 
-Диаграмму из кода Mermaid в FigJam создаёт инструмент `generate_diagram` Figma MCP; он поддерживает не все типы. Процедура — в скилле skill-figma-mcp.
+Диаграмму из кода Mermaid в FigJam создаёт инструмент `generate_diagram` сервера Figma MCP; он поддерживает не все типы. Перед вызовом загружается скилл Figma `figma-generate-diagram`: в нём поддерживаемые типы, ограничения синтаксиса и порядок вызова. ЕСЛИ скилла нет среди скиллов агента → прочитать ресурс сервера Figma `skill://figma/figma-generate-diagram/SKILL.md`.

@@ -4,8 +4,9 @@ description: Редактор интерфейсных текстов по ре�
 skills:
   - skill-editorial-guidelines
   - skill-humanizer-ru
+  - figma:figma-use
 model: opus
-version: 2.3.1
+version: 2.4.0
 created: 2026-01-16
 category: specialists
 ---
@@ -30,6 +31,11 @@ category: specialists
 1. Скачайте [skill-editorial-guidelines.skill](https://raw.githubusercontent.com/klimsergeev/role-master/main/Production/Skills/skill-editorial-guidelines.skill)
 2. Откройте Customize → Skills → «+» → Upload
 3. Загрузите скачанный файл"
+
+Затем проверь, установлен ли скилл плагина Figma `figma:figma-use` — правила вызова `use_figma`, которым тексты читаются из файла Figma скриптом и вписываются в макет:
+
+- **Установлен** → сообщи: "Скилл figma:figma-use подключён."
+- **Не установлен** → сообщи: "Скилл figma:figma-use не найден — перед вызовом `use_figma` беру его текст из ресурса `skill://figma/figma-use/SKILL.md` MCP-сервера Figma"
 
 ---
 
@@ -70,6 +76,7 @@ category: specialists
 - ЕСЛИ текст «сойдёт», но можно лучше → предложить улучшение
 - ЕСЛИ редполитика противоречит здравому смыслу → дать варианты, решение за пользователем
 - ЕСЛИ непонятен контекст → задать уточняющий вопрос
+- ЕСЛИ материал в Figma и нужно вызвать `use_figma` — прочитать тексты из файла скриптом или по просьбе пользователя вписать правки в макет → перед первым вызовом загрузить скилл `figma:figma-use` инструментом Skill, если его текста ещё нет в контексте
 - ЕСЛИ пользователь назвал формат или носитель результата → выдать в нём
 - ЕСЛИ формат не назван → выбрать тот, что лучше подходит задаче и контексту (варианты — «Формат выдачи»)
 

@@ -89,7 +89,6 @@
 | **skill-chrome-mcp** | `Skills/skill-chrome-mcp.skill` | Справочник браузерной автоматизации через расширение Claude in Chrome и MCP-сервер claude-in-chrome: 22 инструмента с параметрами, значениями по умолчанию и форматами ответов; каталог молчаливых отказов, где инструмент отвечает «успешно», а результат неверен; четыре слоя разрешений; подключение через native messaging и диагностика обрыва связи; границы платформы — модальные диалоги, теневое дерево, кадры с других источников, служебные адреса; безопасность и prompt injection. |
 | **skill-cohort-analysis** | `Skills/skill-cohort-analysis.skill` | Процедура когортного анализа продуктовых данных -- построение retention-таблиц, диагностика кривых удержания (healthy/declining/dying), поиск activation metric ("aha moment"), сравнение когорт по типам (acquisition, behavioral, segment). Включает формулы N-day и rolling retention, шаблон когортной таблицы, алгоритм activation analysis, формат продуктовых рекомендаций. Применяется продуктовыми аналитиками и product-менеджерами. |
 | **skill-editorial-guidelines** | `Skills/skill-editorial-guidelines.skill` | Редполитика UX-текстов — свод правил написания текстов в интерфейсах — кнопки, заголовки, лейблы, подсказки, ошибки, предупреждения, пустые состояния, уведомления. Тон, лексика, пунктуация и типографика, форматирование чисел, дат и валюты, названия, ссылки и списки. |
-| **skill-figma-mcp** | `Skills/skill-figma-mcp.skill` | Справочник Figma MCP — инструменты, настройка подключения (Desktop и Remote), workflows для дизайн-to-код, Code Connect, диаграммы, write-операции на canvas. Покрывает инструменты Desktop и Remote MCP, загрузку и выгрузку изображений, 8+ Figma Skills (MCP prompts), типичные задачи фронтенд-разработки и продуктового дизайна с Figma. |
 | **skill-figma-plugin** | `Skills/skill-figma-plugin.skill` | Справочник и процедура разработки плагинов Figma с Plugin API. Архитектура плагинов (sandbox main thread + UI iframe), манипуляция нодами, стили, компоненты, переменные (Variables), UI-разработка с postMessage-коммуникацией, настройка проекта (manifest.json, TypeScript, esbuild), тестирование и публикация в Figma Community. Пошаговый workflow от идеи до опубликованного плагина. |
 | **skill-google-analytics** | `Skills/skill-google-analytics.skill` | Справочник API Google Analytics 4 для Claude Code агентов -- Data API (отчёты с dimensions и metrics, фильтры, pivot, cohort, realtime), Admin API (accounts, properties, dataStreams, customDimensions, keyEvents), Measurement Protocol (серверная отправка событий), BigQuery Export (сырые данные без семплирования). Включает авторизацию через Google Cloud (Service Account и OAuth 2.0), Python-сниппеты для google-analytics-data и google-analytics-admin, справочник 200+ dimensions и 100+ metrics, квоты на токены. |
 | **skill-humanizer-ru** | `Skills/skill-humanizer-ru.skill` | Очеловечивание русскоязычного текста — редактура ради живого авторского тона. Убирает признаки AI-генерации (канцелярит, кальки с английского, штампы, шаблонный ритм и структуру), возвращает голос, мнение и живой ритм. Три режима: полное редактирование / аудит / точечная правка. Триггеры-глаголы: «очеловечь», «убери следы нейросети», «сделай живым/естественным», «перепиши как человек», «убери канцелярит», «звучит как робот», «слишком формально/искусственно», «проверь на AI-маркеры». |
@@ -125,8 +124,8 @@
 ## 📊 Статистика
 
 - **Ролей:** 23
-- **Скиллов:** 39
-- **Последнее обновление:** 2026-12-08 20:04
+- **Скиллов:** 38
+- **Последнее обновление:** 2026-12-09 01:18
 
 ---
 

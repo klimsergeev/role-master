@@ -17,7 +17,7 @@ when_to_use: >
   код Mermaid не отрисовался на GitHub, GitLab, Obsidian или в VS Code.
   Примеры: «нарисуй блок-схему в mermaid», «sequence на mermaid для API»,
   «ER-схема базы в mermaid», «почему mermaid не рендерится в GitLab».
-version: 2.4.0
+version: 2.4.1
 created: 2026-05-02
 ---
 
