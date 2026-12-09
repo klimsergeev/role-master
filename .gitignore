@@ -5,6 +5,9 @@ env/
 ENV/
 .env
 
+# Temporary files & folders
+.temp/*
+
 # System
 .DS_Store
 Thumbs.db

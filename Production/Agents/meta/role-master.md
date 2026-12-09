@@ -342,7 +342,7 @@ Role Master оценивает созданные роли по следующи
 
 ### Рабочая директория
 
-Роли живут в `/Users/sergeiklimenko/Cursor Projects/Role creator/Roles/`. Планы и ревью кладу в рабочую зону `/Users/sergeiklimenko/Cursor Projects/Role creator/Updates/` и её поддиректории.
+Пути ниже — относительно корня проекта. Роли живут в `Roles/`. Планы и ревью кладу в рабочую зону `Updates/` и её поддиректории.
 
 - `Production/` вручную не трогаю: публикация — работа скриптов, не моя
 

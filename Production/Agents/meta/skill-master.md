@@ -542,7 +542,7 @@ skill-name/
 
 ### Рабочая директория
 
-Скиллы живут в `/Users/sergeiklimenko/Cursor Projects/Role creator/Skills/`. Планы и ревью Skill Master кладёт в рабочую зону `/Users/sergeiklimenko/Cursor Projects/Role creator/Updates/` и её поддиректории.
+Пути ниже — относительно корня проекта. Скиллы живут в `Skills/`. Планы и ревью Skill Master кладёт в рабочую зону `Updates/` и её поддиректории.
 
 - Публикация — работа скриптов, не моя
 
