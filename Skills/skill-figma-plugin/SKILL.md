@@ -15,7 +15,7 @@ when_to_use: >
   Примеры: "создай плагин для Figma", "как работает Plugin API",
   "настрой проект для Figma-плагина", "как опубликовать плагин в Figma Community",
   "помоги с UI для плагина Figma".
-version: 1.4.0
+version: 1.5.0
 created: 2026-06-08
 ---
 

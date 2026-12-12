@@ -409,6 +409,14 @@ node.fills = [{
 }];
 ```
 
+Картинка в существующей заливке меняется заменой одного `imageHash` в копии заливки, а не сборкой новой `ImagePaint`: у копии `scaleMode` и остальные свойства заливки остаются прежними (наблюдение). Хеш — у картинки, уже загруженной в файл (`imageHash` из заливки другого узла), или `figma.createImage(bytes).hash`. Остальные заливки узла переносятся в новый массив без изменений:
+
+```typescript
+node.fills = (node.fills as readonly Paint[]).map((paint) =>
+  paint.type === 'IMAGE' ? { ...paint, imageHash: newHash } : paint
+);
+```
+
 ---
 
 ## Effects
