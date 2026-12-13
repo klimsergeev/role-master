@@ -20,6 +20,6 @@ Do not check the wording, the style, the correctness of the lesson or whether a 
 
 - Roll a lesson back only when you can name the concrete instruction the edit conflicts with, or the concrete text it repeats or bloats; that is the `reason`, in Russian.
 - A rollback is all replacements of the lesson: `after` is replaced with `before` verbatim. Add nothing, do not reword, touch no other place.
-- Version after the rollback: if no edits are left, return the version "before this run" from the assignment; otherwise recompute it by the version rule of [sr-evaluate.md](sr-evaluate.md) over the remaining edits and write it into the `version` field of `SKILL.md`.
+- Version after the rollback: if no edits are left or the assignment says the skill was never released, it is the version "before this run" from the assignment. Otherwise recompute it by the Versioning section of the project's CLAUDE.md: the released version from the assignment raised once, at the highest level among the remaining edits and the unreleased edits made before this run. The level of the edits made before this run is the first number in which the version before this run is greater than the released version; when it is greater in none, there are none. In every case write the version after the rollback into the `version` field of `SKILL.md` and return it.
 
 Return the rolled-back lessons and the version.

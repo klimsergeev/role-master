@@ -30,9 +30,9 @@ The conditions of the run are in [sr-pipeline.md](sr-pipeline.md). Before any ve
 
 ## Version
 
-- Released version: for a skill in `Skills/` the `version` field of `git show HEAD:Skills/<name>/SKILL.md`; for a skill in `Skills.private/` the `version` field of `unzip -p Production/Skills.private/<name>.skill <name>/SKILL.md`. No file in `HEAD` or no archive means the skill was never released; return `releasedVersion` as an empty string.
+- Released version: which version counts as released is set by the Versioning section of the project's CLAUDE.md. For a skill in `Skills/` it is the `version` field of `git show origin/main:Skills/<name>/SKILL.md`; for a skill in `Skills.private/`, which does not go into git, the `version` field of its published archive, `unzip -p Production/Skills.private/<name>.skill <name>/SKILL.md`. No file in `origin/main` or no archive means the skill was never released; return `releasedVersion` as an empty string.
 - `versionBefore` is the version in the working copy before the run.
-- New version: if the skill was never released or there are no edits, the version does not change. Otherwise the greater of two: the version in the working copy before the run, and the released version raised by the highest level among the edits of this run. Write it into the `version` field of the frontmatter of `SKILL.md`.
+- New version: if the skill was never released or there are no edits, the version does not change. Otherwise compute it by the Versioning section of the project's CLAUDE.md: the released version raised once, at the highest level among all unreleased edits — the edits of this run and the edits already in the working copy before the run. The level of the earlier edits is the first number in which `versionBefore` is greater than the released version; when it is greater in none, there are no earlier edits. Write the new version into the `version` field of the frontmatter of `SKILL.md`.
 
 ## Verdicts
 

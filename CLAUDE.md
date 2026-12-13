@@ -112,9 +112,17 @@ A session runs a workflow in the version that was loaded when the session starte
 
 ## Versioning
 
-SemVer in the `version` field of roles and skills, starting at `1.0.0`; downgrading is forbidden. MAJOR — a change of purpose or contract; MINOR — a new capability, section, example, or a change in default behavior; PATCH — a fix or rewording.
+SemVer in the `version` field of roles and skills, starting at `1.0.0`; downgrading is forbidden. This is the only rule for version levels: roles, skills and workflow assets do not define levels of their own.
 
-A version counts as released only once it is published, committed and pushed. Until then all edits to a role or skill share one version: take the last released version and raise it once, at the highest level among the edits — ten MINOR edits still raise Y by one, and a MAJOR edit raises X by one and resets Y and Z, whatever comes after it. Count from the released version, not from the version currently in the working copy: after released 1.4.0 the next version is 1.4.1, 1.5.0 or 2.0.0, never 2.1.5. «Downgrading is forbidden» refers to the released version.
+The level is set by what the artifact can do — not by the size of the edit and not by whether the agent now behaves differently: almost every edit of an instruction text changes behavior. The level is the first question answered «yes»:
+
+- MAJOR — has something users relied on stopped working? The purpose changed; a task the artifact handled is removed; its scope is narrowed (for a skill, a routing-table row or a class of requests in `description` or `when_to_use` is removed); a published artifact is renamed.
+- MINOR — can you name a kind of task the artifact handles after the edit and did not handle at all before? For a skill: a routing-table row with a new task, a new class of requests in `description` or `when_to_use`, a product, tool or surface it did not cover. For a role: a new area of work in its identity, or a skill added to `skills:` that brings a new kind of task. If there is nothing to name, it is not MINOR.
+- PATCH — everything else, however large the edit: new or corrected rules, IF→THEN lines, caveats, prohibitions and steps for work the artifact already does; a fix of wrong behavior; a changed report format, order of steps, default or tone; new sections, procedure files and reference facts on a subject already covered; new, improved or reworded examples; rewording, terminology, reordering, removing repetition; moving content between files; fixed links and paths; a routing-table row without a new task; `evals/`; a changed `category` or `model`.
+
+When the level is MINOR or MAJOR, name the new task or what stopped working.
+
+A version counts as released only once it is published, committed and pushed; a private role or skill, which does not go into git, once it is published. Until then all edits to a role or skill share one version: take the last released version and raise it once, at the highest level among the edits — ten MINOR edits still raise Y by one, and a MAJOR edit raises X by one and resets Y and Z, whatever comes after it. Count from the released version, not from the version currently in the working copy: after released 1.4.0 the next version is 1.4.1, 1.5.0 or 2.0.0, never 2.1.5. «Downgrading is forbidden» refers to the released version.
 
 The project has no CHANGELOG files and they must not be created — the history is in git. The project does not use git tags.
 

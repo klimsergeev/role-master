@@ -11,7 +11,7 @@ The assignment of every step names the step in the line `Step: <name>.`. This fi
 
 ## Conditions
 
-- Read and write files only inside the project. The planning files are in `Updates/Drafts/`; everything else you work with is skill source in `Skills/` and `Skills.private/`. Do not open `Production/`, `~/.claude/`, published archives, or anything outside the project: inside the pipeline only the source exists. Look for overlapping skills in `Skills/` and `Skills.private/` only.
+- Read and write files only inside the project. The planning files are in `Updates/Drafts/`; everything else you work with is skill source in `Skills/` and `Skills.private/`. Do not open `Production/`, `~/.claude/`, published archives, or anything outside the project: inside the pipeline only the source exists. The only exception is the read command for the released version in «Name and version». Look for overlapping skills in `Skills/` and `Skills.private/` only.
 - The user is asked only once, at the opening step, through the questions you return there. After that nobody answers questions. Decide inside the bounds of the «Охват» section of the skill plan and record each decision in «Открытые вопросы» as question → decision → reason. Put what cannot be decided inside those bounds into «Отложенное» and keep working.
 - When a skill with an overlapping task already exists, decide yourself whether to extend it or to draw a boundary between the two, and record the decision. Do not edit other skills: list what would change in them under «Ссылки на скилл извне».
 - The assignment of each step says how many research rounds are left. When none are left, ask for no more research.
@@ -22,7 +22,7 @@ The assignment of every step names the step in the line `Step: <name>.`. This fi
 - The run folder holds only the skill plan, the research reports, and the review file. Create no other file in it: no drafts, no notes, no progress log, no saved pages, no copies.
 - Do not test the skill: no scenario runs, no evals, no checks of the checks.
 - On a rename, leave the old skill directory untouched and report its path.
-- Do not run git commands or `scripts/publish.sh`.
+- Do not run git commands, except the read command for the released version in «Name and version», and do not run `scripts/publish.sh`.
 - Your final message is read by a script. Return what the assignment of the step asks for and nothing more. After writing or fixing a skill, that is its name, its path, its version, and the path of the old directory on a rename. After fixing, it is also the text of «Отложенное» and of «Ссылки на скилл извне», copied verbatim from the plan.
 
 ## What each step reads
@@ -84,9 +84,8 @@ The step `the plan revision` brings every section written at the skill plan step
 ## Name and version
 
 - The name starts with `skill-` and contains neither `claude` nor `anthropic`.
-- A new skill is `1.0.0` until its first publication, however many edits it takes.
-- A published skill gets one version for all unpublished work, at the highest level among its changes.
-- Renaming an unpublished skill does not change its version. Renaming a published skill is MAJOR.
+- The version, including on a rename, follows the Versioning section of the project's CLAUDE.md.
+- Which version counts as released is set by the same section. For a skill in `Skills/` it is the `version` field of `git show origin/main:Skills/<name>/SKILL.md`; for a skill in `Skills.private/`, which does not go into git, the `version` field of its published archive, `unzip -p Production/Skills.private/<name>.skill <name>/SKILL.md`. On a rename, `<name>` is the old name. No file in `origin/main` or no archive means the skill was never released.
 
 ## Before you finish writing a skill
 

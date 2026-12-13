@@ -3,11 +3,11 @@ export const meta = {
     description: 'Break down a session harvest, research its claims, evaluate the lessons and edit skills, one rollback pass, run report',
     whenToUse: 'Run on a skill-session-harvest digest. args is the path of the harvest file, as a string or as an object { harvestPath }. The run goes to the end without the user; the result names the path of the run report.',
     phases: [
-        { title: 'Разбор', detail: 'skill-master breaks the harvest into lessons and writes the research assignments', model: 'opus' },
-        { title: 'Ресёрч', detail: 'at most three researchers in parallel; skipped when nothing needs checking', model: 'sonnet' },
-        { title: 'Оценка', detail: 'one skill-master per skill in parallel: evaluates the lessons and edits the skill', model: 'opus' },
-        { title: 'Откат', detail: 'skill-master in a new run, one pass per edited skill: may only roll an edit back', model: 'opus' },
-        { title: 'Отчёт', detail: 'the run report is saved', model: 'sonnet' },
+        { title: 'Breakdown', detail: 'skill-master breaks the harvest into lessons and writes the research assignments', model: 'opus' },
+        { title: 'Research', detail: 'at most three researchers in parallel; skipped when nothing needs checking', model: 'sonnet' },
+        { title: 'Evaluation', detail: 'one skill-master per skill in parallel: evaluates the lessons and edits the skill', model: 'opus' },
+        { title: 'Rollback', detail: 'skill-master in a new run, one pass per edited skill: may only roll an edit back', model: 'opus' },
+        { title: 'Report', detail: 'the run report is saved', model: 'sonnet' },
     ],
 };
 
@@ -351,7 +351,7 @@ async function runSkill(skill) {
 
     const evaluation = await agent(evaluatePrompt(skill, lessons, researchReports), {
         label: `evaluate: ${run.name}`,
-        phase: 'Оценка',
+        phase: 'Evaluation',
         agentType: SKILL_MASTER,
         schema: EVALUATE_SCHEMA,
         ...RUN.evaluate,
@@ -390,7 +390,7 @@ async function runSkill(skill) {
 
     const review = await agent(reviewPrompt(skill, evaluation, run.applied), {
         label: `rollback: ${run.name}`,
-        phase: 'Откат',
+        phase: 'Rollback',
         agentType: SKILL_MASTER,
         schema: REVIEW_SCHEMA,
         ...RUN.review,
@@ -505,14 +505,14 @@ const proposedRunDir = `Updates/Drafts/refine-${harvestName}`;
 
 // ================================================================ 1. Harvest breakdown
 
-phase('Разбор');
+phase('Breakdown');
 const harvest = await agent(lines(
     readLine([PIPELINE_FILE, HARVEST_FILE]),
     stepLine(STEP.harvest),
     `Harvest: ${harvestPath}`,
     `Proposed run folder: ${proposedRunDir}`,
     'Return the run folder, the coverage line, the lessons and the research subjects.',
-), { label: 'skill-master: harvest breakdown', phase: 'Разбор', agentType: SKILL_MASTER, schema: HARVEST_SCHEMA, ...RUN.harvest });
+), { label: 'skill-master: harvest breakdown', phase: 'Breakdown', agentType: SKILL_MASTER, schema: HARVEST_SCHEMA, ...RUN.harvest });
 
 if (!harvest || !harvest.harvestRead) {
     const reason = harvest ? 'файл выжимки не прочитан' : 'нет ответа';
@@ -533,7 +533,7 @@ const undelivered = new Set();
 
 const researchable = harvest.subjects.filter((subject) => questionCount(subject) > 0);
 if (researchable.length) {
-    phase('Ресёрч');
+    phase('Research');
     const subjects = researchable.slice(0, RESEARCH_LIMIT);
     const overLimit = researchable.slice(RESEARCH_LIMIT);
     if (overLimit.length) {
@@ -546,14 +546,14 @@ if (researchable.length) {
         (subject) => (subject.aboutClaude
             ? agent(researcherPrompt(subject, true), {
                 label: `research (claude-code-guide): ${subject.name}`,
-                phase: 'Ресёрч',
+                phase: 'Research',
                 agentType: CLAUDE_GUIDE,
                 schema: GUIDE_SCHEMA,
                 ...RUN.research,
             })
             : agent(researcherPrompt(subject, false), {
                 label: `research: ${subject.name}`,
-                phase: 'Ресёрч',
+                phase: 'Research',
                 agentType: PLAIN_AGENT,
                 schema: RESEARCH_SCHEMA,
                 ...RUN.research,
@@ -570,7 +570,7 @@ if (researchable.length) {
             }
             const saved = await agent(saverPrompt(answer.report, subject.reportPath), {
                 label: `save report: ${subject.name}`,
-                phase: 'Ресёрч',
+                phase: 'Research',
                 agentType: PLAIN_AGENT,
                 schema: SAVE_SCHEMA,
                 ...RUN.saveReport,
@@ -604,7 +604,7 @@ const validPaths = allPaths.filter(isValid);
 
 let runs = [];
 if (validPaths.length) {
-    phase('Оценка');
+    phase('Evaluation');
     runs = await pipeline(validPaths, runSkill);
 }
 
@@ -622,11 +622,11 @@ const skillRuns = allPaths.map((path) => {
 
 // ================================================================ 5. Report
 
-phase('Отчёт');
+phase('Report');
 let reportText = buildReport();
 const saved = await agent(saverPrompt(reportText, `${runDir}/result.md`), {
     label: 'save run report',
-    phase: 'Отчёт',
+    phase: 'Report',
     agentType: PLAIN_AGENT,
     schema: SAVE_SCHEMA,
     ...RUN.saveRun,
