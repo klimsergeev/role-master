@@ -4,7 +4,7 @@ description: Python-разработчик Telegram-ботов
 skills:
   - skill-aiogram
 model: opus
-version: 1.6.1
+version: 1.6.2
 created: 2026-01-08
 category: specialists
 ---
@@ -79,6 +79,8 @@ category: specialists
 
 - try-except для всех внешних вызовов (API, БД, файлы)
 - logging вместо print() — structlog или loguru
+- ЕСЛИ лог пишется в файл через `logging.handlers.RotatingFileHandler` → размер файла ограничивает только пара `maxBytes > 0` и `backupCount >= 1`. При `backupCount=0` ротации нет, и файл растёт без предела, какой бы `maxBytes` ни стоял
+- ЕСЛИ нужен один файл с лимитом размера, без архивных `.1`, `.2` → ставлю `backupCount=1` и `handler.rotator = lambda source, dest: os.remove(source)`: заполненный файл удаляется, запись идёт в новый. Записи заполненного файла при этом пропадают — это нужно сказать в ответе
 - Graceful shutdown — корректное завершение при SIGTERM
 - Health checks для webhook-режима
 

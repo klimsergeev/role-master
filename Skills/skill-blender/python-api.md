@@ -63,7 +63,7 @@
 
 ## Модификаторы
 
-- `obj.modifiers.new(name, type)`, `obj.modifiers.remove(modifier)`; типы — например `ARRAY`, `BOOLEAN`, `NODES`, `SUBSURF`.
+- `obj.modifiers.new(name, type)`, `obj.modifiers.remove(modifier)`; типы — например `ARRAY`, `BOOLEAN`, `DECIMATE`, `NODES`, `SUBSURF`. Свойства Decimate и порядок упрощения сетки — [generated-model-prep.md](generated-model-prep.md); модификатор `ARMATURE` — [rigging-and-animation.md](rigging-and-animation.md).
 - Решатель булевых операций `"FAST"` с 5.0 называется `"FLOAT"`.
 - Входы модификатора Geometry Nodes с 5.2: `modifier.properties.inputs.<identifier>.value = 5.0`; атрибут — `.type = "ATTRIBUTE"` и `.attribute_name`. Прежняя запись `modifier["identifier"] = 5.0` не работает.
 - Применение — оператор `bpy.ops.object.modifier_apply(*, modifier='', report=False, merge_customdata=True, single_user=False, all_keyframes=False, use_selected_objects=False)`, с ограничениями операторов. Результат без применения — через `evaluated_depsgraph_get()` и `to_mesh()`.
@@ -85,7 +85,7 @@
 | USD | `bpy.ops.wm.usd_export` | `selected_objects_only=False`, `export_animation=False`, `export_materials=True` |
 | Alembic | `bpy.ops.wm.alembic_export` | `selected=False`, `start`, `end`, `global_scale=1.0` |
 | FBX | `bpy.ops.export_scene.fbx` | `use_selection=False`, `use_visible=False`, `use_active_collection=False`; встроенный аддон |
-| glTF 2.0 | `bpy.ops.export_scene.gltf` | встроенный аддон, включён по умолчанию |
+| glTF 2.0 | `bpy.ops.export_scene.gltf` | встроенный аддон, включён по умолчанию; параметры, оси и состав файла — [gltf-export.md](gltf-export.md) |
 | OpenTimelineIO | `bpy.ops.wm.otio_export` | — |
 | `.blend` | `bpy.ops.wm.save_as_mainfile(...)`, `bpy.ops.wm.save_mainfile(...)`; открыть — `bpy.ops.wm.open_mainfile(...)` | — |
 
