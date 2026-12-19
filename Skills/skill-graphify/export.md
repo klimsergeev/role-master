@@ -22,7 +22,7 @@
 | `graphify export graphml` | файл GraphML |
 | `graphify export neo4j` | Cypher; нужен extra `neo4j` |
 | `graphify export falkordb` | Cypher; нужен extra `falkordb` |
-| `graphify tree` | `GRAPH_TREE.html` — сворачиваемое дерево |
+| `graphify tree` | `graphify-out/GRAPH_TREE.html` — сворачиваемое дерево; место меняет `--output`, остальные опции — в [commands.md](commands.md) |
 | `graphify benchmark` | сравнение расхода токенов на граф и на чтение всех файлов |
 
 Куда команды кладут файлы, кроме перечисленных, не установлено: после запуска покажи пользователю пути из вывода команды.

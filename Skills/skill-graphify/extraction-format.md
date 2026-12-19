@@ -16,7 +16,7 @@
 | Поле | Тип | Обязательно | Значение |
 |---|---|---|---|
 | `nodes` | список объектов | да | узлы |
-| `edges` | список объектов | да | рёбра; проверка Graphify принимает и `links` как запасной вариант старого формата NetworkX |
+| `edges` | список объектов | да | рёбра; `merge-chunks` берёт только `edges`, рёбра под ключом `links` при сборке чанков теряются |
 | `hyperedges` | список объектов | нет | группы из трёх и более узлов, не больше 3 на чанк |
 | `input_tokens` | число | нет | на этом пути 0 |
 | `output_tokens` | число | нет | на этом пути 0 |
@@ -43,6 +43,7 @@
 - Форма: `{основа}_{сущность}`. Основа — путь файла относительно папки сканирования без расширения: все сегменты пути, строчные, любой символ кроме букв и цифр заменён на `_`, сегменты соединены через `_`. Файл в самой папке сканирования даёт основу из одного имени файла.
 - Пример: файл `docs/Guide/Setup.md`, сущность «Token refresh» — ID `docs_guide_setup_token_refresh`.
 - В ID нет номеров чанков и суффиксов: один и тот же ID должен получиться при любом разборе того же файла. По ID Graphify склеивает узлы разных чанков; при совпадении остаётся первый.
+- Следствие правила: сущность, которую документ упоминает, а определяет другой файл (роль называет скилл), получает основу упоминающего файла и становится его отдельным узлом, а не связью с узлом другого файла. Подставить в узел основу другого файла нельзя: при сборке Graphify выводит ID каждого узла документа заново из его `source_file`. Блоки сборки ([subagent-extraction.md](subagent-extraction.md), шаги 10 и 11) узлы по сходству меток не склеивают. Поэтому ребро между документами появляется, только когда оба файла читает один субагент — в одном чанке.
 
 ## Ребро
 
@@ -56,7 +57,7 @@
 | `source_file` | строка | да | путь файла из списка чанка, как в узле |
 | `source_location`, `weight` | строка, число | нет | место в файле, вес ребра |
 
-Значения `relation`: `calls` (источник — вызывающий, цель — вызываемый, не наоборот и не между языками), `implements`, `references`, `cites`, `conceptually_related_to`, `shares_data_with`, `semantically_similar_to` (только для неочевидного сходства через разные части или файлы), `rationale_for`. Проверка Graphify требует лишь строку, но скилл допускает только эти восемь.
+Значения `relation`: `calls` (источник — вызывающий, цель — вызываемый, не наоборот и не между языками), `implements`, `references`, `cites`, `conceptually_related_to`, `shares_data_with`, `semantically_similar_to` (только для неочевидного сходства через разные части или файлы), `rationale_for`. Graphify значение `relation` не проверяет, но скилл допускает только эти восемь.
 
 | `confidence` | Смысл | `confidence_score` |
 |---|---|---|
@@ -72,21 +73,31 @@
 
 ## Что проверяет Graphify при сборке чанков
 
-Команда `graphify merge-chunks` проверяет каждый чанк до слияния; чанк с нарушением пропускается с предупреждением `[graphify merge-chunks] warning: skipping invalid chunk <файл>: <причина>`. Тексты причин:
+Сведения этого раздела — по коду выпуска 0.9.131.
+
+Команда `graphify merge-chunks` проверяет каждый чанк до слияния; чанк с нарушением пропускается с предупреждением `[graphify merge-chunks] warning: skipping invalid chunk <файл>: <причины>` — первые три причины через `; `. Проверка защищает от слишком больших файлов и опасных ID, а не сверяет формат связей. Тексты причин:
 
 | Причина | Что случилось |
 |---|---|
-| `Extraction must be a JSON object` | файл — не JSON-объект |
-| `Missing required key 'nodes'`, `Missing required key 'edges'` | нет списка узлов или рёбер |
-| `'nodes' must be a list`, `'edges' must be a list` | значение не список |
-| `Node {i} (id=...) missing required field '{field}'` | у узла нет `id`, `label`, `file_type` или `source_file` |
-| `Node {i} id must be a string` | `id` не строка |
-| `... has invalid file_type ... - must be one of [...]` | значение `file_type` не из шести допустимых |
-| `Edge {i} missing required field '{field}'` | у ребра нет `source`, `target`, `relation`, `confidence` или `source_file` |
-| `Edge {i} has invalid confidence...` | `confidence` не из трёх допустимых |
-| `Edge {i} {endpoint} '...' does not match any node id` | `source` или `target` ребра не совпал ни с одним ID узла чанка |
+| `invalid JSON: ...` | файл не разбирается как JSON |
+| `fragment must be a JSON object` | файл — не JSON-объект |
+| `payload is N bytes; max is 26214400` | файл чанка больше 25 MiB |
+| `nodes must be a list`, `edges must be a list`, `hyperedges must be a list` | значение не список |
+| `nodes has N entries; max is 10000`, `edges has N entries; max is 100000`, `hyperedges has N entries; max is 10000` | слишком много элементов |
+| `nodes[i] must be an object`, `edges[i] must be an object`, `hyperedges[i] must be an object` | элемент списка — не объект |
+| `<поле> must be a string`, `<поле> must not be empty` | `id` узла, `source` или `target` ребра, `id` гиперребра или ID в его `nodes` — не строка или пустая строка |
+| `<поле> is N chars; max is 256` | ID длиннее 256 символов |
+| `<поле> must not contain path separators or '..'` | в ID есть `/`, `\` или `..` |
+| `<поле> contains unsupported characters` | в ID есть символы кроме букв, цифр, `_`, `.`, `:` и `-` |
+| `hyperedges[i].nodes must be a list`, `hyperedges[i].nodes has N entries; max is 256` | состав гиперребра не список или длиннее 256 |
 
-Что проверка проверяет сверх этой таблицы, не установлено.
+Чего `merge-chunks` не проверяет:
+
+- Отсутствие ключей `nodes` и `edges`: такой чанк проходит как пустой.
+- Обязательные поля узлов и рёбер, значения `file_type`, `relation`, `confidence` и `confidence_score`.
+- Что `source` и `target` ребра — ID узлов чанка.
+
+Эти нарушения проявляются только при сборке графа (блок шага 10 в [subagent-extraction.md](subagent-extraction.md)). Блок печатает `[graphify] Extraction warning (N issues): ...` с числом нарушений по причинам и примером каждой, при этом граф строится дальше. Значение `file_type` вне шести допустимых заменяется на близкое допустимое или на `concept`. Ребро, у которого `source` или `target` не совпал ни с одним узлом графа, отбрасывается без сообщения. Поэтому правила полей этого файла соблюдает задание субагенту, а не проверка Graphify.
 
 ## Шаблон задания субагенту
 
