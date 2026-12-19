@@ -94,8 +94,7 @@ Body sections: `Назначение` → `Принципы` → `Таблица
 
 The project has no ban on companion files of any type, including executable scripts. `publish.sh` does not filter by extension: the whole skill directory goes both into the `.skill` archive and into `~/.claude/skills/`.
 
-- A script the skill cannot work without uses only the standard library: the skill contract does not provide for installing dependencies.
-- A script with a third-party dependency (Pillow, Playwright, etc.) is acceptable as an optional enhancement — if its invocation comes with a stated applicability condition ("Pillow is installed") and a fallback path, and the skill is fully functional without the script.
+- A skill may depend on third-party packages and programs: a Python or npm package, a .NET tool, a CLI, an MCP server. Its procedure checks whether each dependency is present and at which version. When one is missing, the agent offers the user to install it; once the user agrees, the agent installs it without further involvement. The install command, where it installs and the check that it worked form a numbered step of the procedure.
 - Do not count on autostart: harness hooks are not skill content.
 - For HTTP requests from a skill procedure use the system `curl`: `urllib` from the Python standard library can fail on certificate verification. A script built on `urllib` comes with a fallback path through `curl`.
 - Wiring a script in: it is invoked by a markdown link from a procedure file (not from `SKILL.md`), next to it stand an explicit applicability condition and a fallback path for when the condition is not met, and the invocation itself is a numbered step of the procedure. The reference is `Skills/skill-travel-agent/price-sources.md`. A script without a described invocation and without a fallback path is a dead file.
