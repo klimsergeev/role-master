@@ -1,0 +1,357 @@
+{
+  "levels": {
+    "strong": "stock markers counted toward the verdict",
+    "weak": "ordinary words, counted only when they cluster",
+    "residue": "leftovers from a chat or a draft, judged by context",
+    "artifact": "unambiguous traces of a chatbot interface or an unfinished draft",
+    "markup": "markup that is a sign only when the target text is plain"
+  },
+  "groups": {
+    "vocabulary": {
+      "level": "strong",
+      "kind": "words",
+      "entries": {
+        "additionally": [],
+        "align with": ["aligns with", "aligned with", "aligning with"],
+        "boast": ["boasts", "boasted", "boasting"],
+        "bolster": ["bolsters", "bolstered", "bolstering"],
+        "crucial": [],
+        "deep dive": ["deep dives"],
+        "delve": ["delves", "delved", "delving"],
+        "emphasize": ["emphasizes", "emphasized", "emphasizing", "emphasise", "emphasises", "emphasised", "emphasising"],
+        "enduring": [],
+        "enhance": ["enhances", "enhanced", "enhancing"],
+        "foster": ["fosters", "fostered", "fostering"],
+        "garner": ["garners", "garnered", "garnering"],
+        "highlight": ["highlights", "highlighted", "highlighting"],
+        "interplay": [],
+        "intricate": ["intricacies", "intricacy"],
+        "landscape": ["landscapes"],
+        "meticulous": ["meticulously"],
+        "pivotal": [],
+        "quietly": [],
+        "robust": [],
+        "showcase": ["showcases", "showcased", "showcasing"],
+        "tapestry": ["tapestries"],
+        "testament": [],
+        "underscore": ["underscores", "underscored", "underscoring"],
+        "vibrant": []
+      }
+    },
+    "common-words": {
+      "level": "weak",
+      "kind": "words",
+      "entries": {
+        "causal": [],
+        "challenge": ["challenges", "challenged", "challenging"],
+        "clearer": [],
+        "correlate": ["correlates", "correlated", "correlating"],
+        "dependable": [],
+        "echoed": [],
+        "empirical": [],
+        "key": [],
+        "leverage": ["leverages", "leveraged", "leveraging"],
+        "matters": [],
+        "meaningful": [],
+        "multifaceted": [],
+        "practical": [],
+        "prioritize": ["prioritizes", "prioritized", "prioritizing", "prioritise", "prioritises", "prioritised", "prioritising"],
+        "steady": [],
+        "universally": [],
+        "valuable": []
+      }
+    },
+    "significance": {
+      "level": "strong",
+      "kind": "regex",
+      "entries": {
+        "a crucial, pivotal, vital, significant or key role or moment": "(?<!\\w)an?\\s+(?:crucial|pivotal|vital|significant|key)\\s+(?:role|moment)(?!\\w)",
+        "is a testament or a reminder": "(?<!\\w)(?:is|are|was|were|remains?|stands?)\\s+an?\\s+(?:testament|reminder)(?!\\w)",
+        "underscores or highlights its importance or significance": "(?<!\\w)(?:underscor|highlight|emphasi[sz])(?:e|es|ed|ing)\\s+(?:its|the|their)\\s+(?:importance|significance)(?!\\w)",
+        "reflects broader": "(?<!\\w)reflect(?:s|ed|ing)?\\s+(?:a\\s+)?broader(?!\\w)",
+        "symbolizing its ongoing, enduring or lasting": "(?<!\\w)symboli[sz](?:e|es|ed|ing)\\s+(?:its|their|the)\\s+(?:ongoing|enduring|lasting)(?!\\w)",
+        "sets the stage for": "(?<!\\w)(?:set|sets|setting)\\s+the\\s+stage\\s+for(?!\\w)",
+        "marks or represents a shift": "(?<!\\w)(?:mark|represent)(?:s|ed|ing)?\\s+a\\s+(?:significant\\s+|major\\s+)?shift(?!\\w)",
+        "forms part of the wider": "(?<!\\w)form(?:s|ed|ing)?\\s+part\\s+of\\s+the\\s+wider(?!\\w)",
+        "distinction matters or is important because": "(?<!\\w)distinction\\s+(?:matters|is\\s+important)\\s+because(?!\\w)",
+        "shaped conversations, discussions or debate about": "(?<!\\w)(?:has|have)\\s+shaped\\s+(?:\\w+\\s+){0,2}(?:conversations?|discussions?|debates?)\\s+(?:about|on|around)(?!\\w)",
+        "key turning point": "(?<!\\w)key\\s+turning\\s+point(?!\\w)",
+        "evolving landscape": "(?<!\\w)evolving\\s+landscape(?!\\w)",
+        "focal point": "(?<!\\w)focal\\s+point(?!\\w)",
+        "indelible mark": "(?<!\\w)indelible\\s+mark(?!\\w)",
+        "deeply rooted": "(?<!\\w)deeply\\s+rooted(?!\\w)"
+      }
+    },
+    "copula-avoidance": {
+      "level": "strong",
+      "kind": "words",
+      "entries": {
+        "serves as": ["serve as", "served as", "serving as"],
+        "stands as": ["stand as", "stood as", "standing as"],
+        "functions as": ["function as", "functioned as", "functioning as"],
+        "operates as": ["operate as", "operated as", "operating as"],
+        "holds the distinction of": ["hold the distinction of", "held the distinction of", "holding the distinction of"]
+      }
+    },
+    "promotional": {
+      "level": "strong",
+      "kind": "words",
+      "entries": {
+        "breathtaking": [],
+        "diverse array": [],
+        "exemplify": ["exemplifies", "exemplified", "exemplifying"],
+        "groundbreaking": [],
+        "in the heart of": [],
+        "must-visit": [],
+        "natural beauty": [],
+        "nestled": [],
+        "renowned": [],
+        "unbeatable": []
+      }
+    },
+    "promotional-weak": {
+      "level": "weak",
+      "kind": "words",
+      "entries": {
+        "charming": [],
+        "commitment to": [],
+        "featuring": [],
+        "profound": [],
+        "rich": []
+      }
+    },
+    "attribution-and-notability": {
+      "level": "strong",
+      "kind": "words",
+      "entries": {
+        "digital presence": [],
+        "experts argue": [],
+        "experts say": [],
+        "independent coverage": [],
+        "industry reports": [],
+        "media outlets": [],
+        "music outlets": [],
+        "business outlets": [],
+        "tech outlets": [],
+        "observers have cited": [],
+        "profiled in": [],
+        "several publications": [],
+        "several sources": [],
+        "social media presence": [],
+        "some critics argue": [],
+        "trade publications": []
+      }
+    },
+    "identification-by-sources": {
+      "level": "strong",
+      "kind": "regex",
+      "entries": {
+        "databases, records, listings, filings, materials or profiles identify, list or describe": "(?<!\\w)(?:databases?|records?|listings?|filings?|materials|profiles?)\\s+(?:also\\s+)?(?:identif(?:y|ies)|lists?|describes?)(?!\\w)"
+      }
+    },
+    "attribution-weak": {
+      "level": "weak",
+      "kind": "words",
+      "entries": {
+        "cited in": [],
+        "featured in": [],
+        "is listed in": [],
+        "was identified by": []
+      }
+    },
+    "vague-connection": {
+      "level": "weak",
+      "kind": "regex",
+      "entries": {
+        "associated with": "(?<!\\w)(?:particularly\\s+|widely\\s+)?associated\\s+with(?!\\w)",
+        "connected with or to": "(?<!\\w)connected\\s+(?:with|to)(?!\\w)",
+        "in connection or association with": "(?<!\\w)in\\s+(?:connection|association)\\s+(?:with|to)(?!\\w)",
+        "linked to": "(?<!\\w)linked\\s+to(?!\\w)"
+      }
+    },
+    "shallow-analysis": {
+      "level": "strong",
+      "kind": "regex",
+      "entries": {
+        "trailing -ing phrase after a comma": ",\\s+(?:highlighting|underscoring|emphasizing|emphasising|ensuring|reflecting|symbolizing|symbolising|contributing\\s+to|cultivating|fostering|encompassing|enhancing|showcasing|marking|shaping)(?!\\w)",
+        "valuable insights": "(?<!\\w)valuable\\s+insights?(?!\\w)",
+        "resonates with": "(?<!\\w)resonat(?:e|es|ed|ing)\\s+with(?!\\w)"
+      }
+    },
+    "challenges-formula": {
+      "level": "strong",
+      "kind": "regex",
+      "entries": {
+        "despite these challenges": "(?<!\\w)despite\\s+these\\s+challenges(?!\\w)",
+        "faces several challenges": "(?<!\\w)faces\\s+(?:several|numerous|a\\s+number\\s+of)\\s+challenges(?!\\w)",
+        "challenges and legacy": "(?<!\\w)challenges\\s+and\\s+legacy(?!\\w)",
+        "future outlook or future prospects": "(?<!\\w)future\\s+(?:outlook|prospects)(?!\\w)"
+      }
+    },
+    "contrast-framing": {
+      "level": "strong",
+      "kind": "regex",
+      "entries": {
+        "not just, not only or not merely X but Y": "(?<!\\w)not\\s+(?:just|only|merely|simply)\\b[^.!?\\n]{0,120}?\\bbut\\b",
+        "it's not X, it's Y": "(?<!\\w)(?:it['’]s|it\\s+is|this\\s+is|that['’]s)\\s+not\\b[^.!?\\n]{0,80}?[,;—–-]\\s*(?:it['’]s|it\\s+is|this\\s+is|that['’]s)\\b",
+        "less X, more Y": "(?<!\\w)less\\s+[^.!?\\n,]{1,40},\\s*more\\b",
+        "rather than simply": "(?<!\\w)rather\\s+than\\s+simply(?!\\w)",
+        "no X, no Y, just Z": "(?<!\\w)no\\s+\\w+(?:\\s+\\w+){0,2},\\s*no\\s+\\w+(?:\\s+\\w+){0,2},?\\s*just\\b",
+        "praised X but questioned Y": "(?<!\\w)praised\\b[^.!?\\n]{0,120}?\\bbut\\s+questioned(?!\\w)"
+      }
+    },
+    "staging": {
+      "level": "strong",
+      "kind": "words",
+      "entries": {
+        "at its core": [],
+        "don't get me wrong": ["do not get me wrong"],
+        "here's the thing": ["here is the thing"],
+        "honestly?": [],
+        "i'm not saying": ["i am not saying"],
+        "i'm thrilled to announce": ["i am thrilled to announce"],
+        "in today's fast-paced world": [],
+        "it is crucial to differentiate": [],
+        "it's important to note": ["it is important to note"],
+        "it's important to remember": ["it is important to remember"],
+        "it's worth noting": ["it is worth noting"],
+        "let that sink in": [],
+        "let's dive in": ["let us dive in"],
+        "let's unpack": ["let us unpack"],
+        "some might say": [],
+        "that's the real win": ["that is the real win"],
+        "the architecture of": [],
+        "the currency of": [],
+        "the deeper issue": [],
+        "this matters because": [],
+        "what really matters": []
+      }
+    },
+    "closers": {
+      "level": "weak",
+      "kind": "regex",
+      "entries": {
+        "in summary, in conclusion or to sum up": "(?<!\\w)(?:in\\s+summary|in\\s+conclusion|to\\s+sum\\s+up)(?!\\w)",
+        "Overall, or Ultimately, opening a sentence": "(?:^|[.!?]\\s+)(?:overall|ultimately),"
+      }
+    },
+    "reader": {
+      "level": "weak",
+      "kind": "words",
+      "entries": {
+        "as we all know": [],
+        "as you know": []
+      }
+    },
+    "contrast-reversed": {
+      "level": "weak",
+      "kind": "regex",
+      "entries": {
+        "rather than, except rather than simply": "(?<!\\w)rather\\s+than(?!\\s+simply)(?!\\w)"
+      }
+    },
+    "stacked-hedges": {
+      "level": "strong",
+      "kind": "regex",
+      "entries": {
+        "could, might or may combined with potentially, arguably or possibly": "(?<!\\w)(?:could|might|may)\\s+(?:potentially|arguably|possibly)(?!\\w)"
+      }
+    },
+    "chat-residue": {
+      "level": "residue",
+      "kind": "words",
+      "entries": {
+        "as a large language model": [],
+        "as an ai language model": [],
+        "great question": [],
+        "i cannot offer medical advice": [],
+        "i hope this helps": [],
+        "i'm sorry": ["i am sorry"],
+        "is there anything else": [],
+        "let me know if": [],
+        "more detailed breakdown": [],
+        "of course!": [],
+        "certainly!": [],
+        "would you like me to": [],
+        "want me to go deeper": [],
+        "you're absolutely right": ["you are absolutely right"]
+      }
+    },
+    "knowledge-limits": {
+      "level": "residue",
+      "kind": "words",
+      "entries": {
+        "as of my last knowledge update": [],
+        "based on available information": [],
+        "does not establish that": ["does not by itself establish", "do not establish that"],
+        "in the available sources": [],
+        "in the provided sources": [],
+        "in the provided search results": [],
+        "keeps personal details private": ["keep personal details private", "kept personal details private"],
+        "maintains a low profile": [],
+        "not publicly available": [],
+        "not widely available": [],
+        "not widely disclosed": [],
+        "not widely documented": [],
+        "readily available sources": [],
+        "should be distinguished from": [],
+        "should be treated as": ["should be presented as"],
+        "should not be confused": [],
+        "specific details are limited": ["specific details are scarce"],
+        "up to my last training update": []
+      }
+    },
+    "document-narration": {
+      "level": "residue",
+      "kind": "words",
+      "entries": {
+        "compiled from": [],
+        "the table below": [],
+        "was added to replace": []
+      }
+    },
+    "citation-and-chat-traces": {
+      "level": "artifact",
+      "kind": "regex",
+      "entries": {
+        "contentReference, oaicite or oai_citation marker": "contentReference\\[oaicite:\\d+\\]|oaicite|oai_citation|attributableIndex",
+        "turn-search style citation marker": "turn\\d+(?:search|file|view|news|image)\\d+",
+        "utm_source or referrer left by a chatbot": "utm_source=(?:chatgpt\\.com|openai|copilot\\.com)|referrer=grok\\.com",
+        "bracketed source marker": "【\\d+†[^】]*】|\\[citation:\\d+\\]",
+        "Gemini cite or span marker": "\\[cite:\\s*\\d+(?:\\s*,\\s*\\d+)*\\]|\\[span_\\d+\\]\\((?:start|end)_span\\)",
+        "Grok citation card": "<grok-card\\b|grok_render_citation_card_json",
+        "Perplexity file or web marker": "\\[(?:attached_file|web):\\d+\\]|ppl-ai-file-upload",
+        "writing block marker": ":::\\w+\\{variante?=\"|(?<!\\w)writing\\{variant=\"",
+        "sandbox link": "sandbox:/mnt/data\\S*",
+        "chatbot URI scheme": "(?:grok_card|attached_file)://\\S*",
+        "vertexaisearch link": "vertexaisearch\\S*",
+        "leaked reasoning tag": "</?think>"
+      }
+    },
+    "placeholders-and-notes": {
+      "level": "artifact",
+      "kind": "regex",
+      "entries": {
+        "bracketed template field": "\\[(?:Your\\s+Name|Year|Founder\\s+Names|Company\\s+Name|Describe[^\\]\\n]*|Insert[^\\]\\n]*|(?-i:[A-Z][\\w'’]*(?:\\s+[A-Z][\\w'’]*){0,3}\\s+(?:Name|Title|URL|Link)s?)(?:\\s+\\d+)?)\\]",
+        "parenthesized template field": "\\((?:Add|Insert|Paste)\\s+your\\b[^)\\n]*\\b(?:here|URL|link)\\b[^)\\n]*\\)|(?-i:\\(If available\\))",
+        "date placeholder": "(?<!\\w)20\\d\\d-xx-xx(?!\\w)",
+        "URL placeholder": "(?<![A-Za-z])(?:INSERT|PASTE)_[A-Z_]*(?:URL|SOURCE)[A-Z_#0-9]*|SOURCE_PUBLISHER",
+        "example.com link": "https?://(?:www\\.)?example\\.(?:com|org)\\S*",
+        "editing instruction in an HTML comment": "<!--[^>]*?(?:\\b(?:Add|Check|Verify|Confirm)\\b|once\\s+(?:confirmed|available)|after\\s+the\\s+draft\\s+is\\s+accepted|source\\s+audit)[^>]*?-->",
+        "editor, drafting or submission note": "(?<!\\w)(?:editor|drafting|submission)\\s+note\\s*:"
+      }
+    },
+    "markdown-in-plain-text": {
+      "level": "markup",
+      "kind": "regex",
+      "entries": {
+        "bold with double asterisks": "\\*\\*[^*\\n]+\\*\\*",
+        "heading with number signs": "^#{1,6}\\s+\\S",
+        "horizontal rule": "^\\s*(?:-{3,}|\\*{3,}|_{3,})\\s*$",
+        "link in bracket and parenthesis form": "\\[[^\\]\\n]+\\]\\(https?://[^)\\s]+\\)",
+        "code fence": "```",
+        "HTML mark tag": "</?mark>"
+      }
+    }
+  }
+}
