@@ -1,0 +1,15 @@
+{
+  "name": "rule-checks",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "@vale-cli/vale": "3.32.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "markdownlint": "0.42.2",
+    "picomatch": "4.0.7",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  }
+}
