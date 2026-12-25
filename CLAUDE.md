@@ -22,8 +22,6 @@ This rule takes priority over convenience. The orchestrator coordinates and does
 
 The orchestrator never edits a role or a skill directly, bypassing the master, and does not treat a task being "simple" as a reason to do it itself.
 
-Abbreviations in conversation with the user: **СМ** — the `skill-master` agent, **РМ** — the `role-master` agent, **ВФ** — workflow, the pipeline from `.claude/workflows/`. The user writes them both this way and in Latin letters (SM, RM, WF); they mean the same thing.
-
 ## Publishing pipeline
 
 `scripts/publish.sh` is run **by the user manually**. Do not run it yourself without an explicit instruction — including with `--dry`.
