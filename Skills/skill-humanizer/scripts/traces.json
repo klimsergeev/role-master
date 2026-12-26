@@ -1,0 +1,51 @@
+{
+  "levels": {
+    "artifact": "unambiguous traces of a chatbot interface or an unfinished draft",
+    "markup": "markup that is a sign only when the target text is plain"
+  },
+  "groups": {
+    "citation-and-chat-traces": {
+      "level": "artifact",
+      "kind": "regex",
+      "entries": {
+        "contentReference, oaicite or oai_citation marker": "contentReference\\[oaicite:\\d+\\]|oaicite|oai_citation|attributableIndex",
+        "turn-search style citation marker": "turn\\d+(?:search|file|view|news|image)\\d+",
+        "utm_source or referrer left by a chatbot": "utm_source=(?:chatgpt\\.com|openai|copilot\\.com)|referrer=grok\\.com",
+        "bracketed source marker": "【\\d+†[^】]*】|\\[citation:\\d+\\]",
+        "Gemini cite or span marker": "\\[cite:\\s*\\d+(?:\\s*,\\s*\\d+)*\\]|\\[span_\\d+\\]\\((?:start|end)_span\\)",
+        "Grok citation card": "<grok-card\\b|grok_render_citation_card_json",
+        "Perplexity file or web marker": "\\[(?:attached_file|web):\\d+\\]|ppl-ai-file-upload",
+        "writing block marker": ":::\\w+\\{variante?=\"|(?<!\\w)writing\\{variant=\"",
+        "sandbox link": "sandbox:/mnt/data\\S*",
+        "chatbot URI scheme": "(?:grok_card|attached_file)://\\S*",
+        "vertexaisearch link": "vertexaisearch\\S*",
+        "leaked reasoning tag": "</?think>"
+      }
+    },
+    "placeholders-and-notes": {
+      "level": "artifact",
+      "kind": "regex",
+      "entries": {
+        "bracketed template field": "\\[(?:Your\\s+Name|Year|Founder\\s+Names|Company\\s+Name|Describe[^\\]\\n]*|Insert[^\\]\\n]*|(?-i:[A-Z][\\w'’]*(?:\\s+[A-Z][\\w'’]*){0,3}\\s+(?:Name|Title|URL|Link)s?)(?:\\s+\\d+)?)\\]",
+        "parenthesized template field": "\\((?:Add|Insert|Paste)\\s+your\\b[^)\\n]*\\b(?:here|URL|link)\\b[^)\\n]*\\)|(?-i:\\(If available\\))",
+        "date placeholder": "(?<!\\w)20\\d\\d-xx-xx(?!\\w)",
+        "URL placeholder": "(?<![A-Za-z])(?:INSERT|PASTE)_[A-Z_]*(?:URL|SOURCE)[A-Z_#0-9]*|SOURCE_PUBLISHER",
+        "example.com link": "https?://(?:www\\.)?example\\.(?:com|org)\\S*",
+        "editing instruction in an HTML comment": "<!--[^>]*?(?:\\b(?:Add|Check|Verify|Confirm)\\b|once\\s+(?:confirmed|available)|after\\s+the\\s+draft\\s+is\\s+accepted|source\\s+audit)[^>]*?-->",
+        "editor, drafting or submission note": "(?<!\\w)(?:editor|drafting|submission)\\s+note\\s*:"
+      }
+    },
+    "markdown-in-plain-text": {
+      "level": "markup",
+      "kind": "regex",
+      "entries": {
+        "bold with double asterisks": "\\*\\*[^*\\n]+\\*\\*",
+        "heading with number signs": "^#{1,6}\\s+\\S",
+        "horizontal rule": "^\\s*(?:-{3,}|\\*{3,}|_{3,})\\s*$",
+        "link in bracket and parenthesis form": "\\[[^\\]\\n]+\\]\\(https?://[^)\\s]+\\)",
+        "code fence": "```",
+        "HTML mark tag": "</?mark>"
+      }
+    }
+  }
+}

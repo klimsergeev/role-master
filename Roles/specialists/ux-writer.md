@@ -3,10 +3,10 @@ name: ux-writer
 description: Редактор интерфейсных текстов по редполитике
 skills:
   - skill-editorial-guidelines
-  - skill-humanizer-ru
+  - skill-humanizer
   - figma:figma-use
 model: opus
-version: 2.4.0
+version: 2.4.1
 created: 2026-01-16
 category: specialists
 ---
