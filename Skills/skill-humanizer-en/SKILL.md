@@ -14,7 +14,7 @@ when_to_use: >
   «rewrite in my voice», «очеловечь английский текст», «убери следы нейросети»;
   когда просит проверить английский текст на признаки AI без правки или
   поправить одну категорию (тире, штампы, «not just X but Y»).
-version: 1.0.1
+version: 1.0.2
 created: 2026-12-20
 ---
 
@@ -42,7 +42,7 @@ created: 2026-12-20
 | Полное редактирование текста | [workflow.md](workflow.md), [text-types.md](text-types.md), [hard-bans.md](hard-bans.md), [pattern-catalog.md](pattern-catalog.md), [quick-scanner.md](quick-scanner.md) (справочник), [false-positives.md](false-positives.md) (справочник), [checklist.md](checklist.md) | если правка меняет структуру поста, колонки, письма или страницы документации: [article-formulas.md](article-formulas.md); если пользователь просит показать правки или образец «до/после»: [examples.md](examples.md) |
 | Аудит текста без правки | [workflow.md](workflow.md), [text-types.md](text-types.md), [hard-bans.md](hard-bans.md), [pattern-catalog.md](pattern-catalog.md), [quick-scanner.md](quick-scanner.md) (справочник), [false-positives.md](false-positives.md) (справочник) | если пользователь спрашивает, определит ли детектор текст как AI: [detectors-and-sources.md](detectors-and-sources.md); если пользователь просит образец формата аудита: [examples.md](examples.md) |
 | Точечная правка фрагмента или одной категории | [workflow.md](workflow.md), [text-types.md](text-types.md), [hard-bans.md](hard-bans.md), [pattern-catalog.md](pattern-catalog.md), [false-positives.md](false-positives.md) (справочник), [checklist.md](checklist.md) | если во фрагменте есть длинные тире, типографские кавычки, разметка, заглушки или слова, которые пользователь назвал штампами: [quick-scanner.md](quick-scanner.md) (справочник) |
-| Вопрос об источниках, детекторах, датировке слов или лицензии | [detectors-and-sources.md](detectors-and-sources.md) | — |
+| Вопрос об источниках, детекторах, датировке слов | [detectors-and-sources.md](detectors-and-sources.md) | — |
 
 ## Рабочий процесс
 

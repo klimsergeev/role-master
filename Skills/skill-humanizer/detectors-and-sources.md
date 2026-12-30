@@ -1,6 +1,6 @@
-# Детекторы, источники и лицензии
+# Детекторы и источники
 
-Справочник для вопросов о детекторах AI-текста, о происхождении правил, о датировке слов и о лицензиях. На саму правку этот файл не влияет: правила лежат в каталогах паттернов ([ru/pattern-catalog.md](ru/pattern-catalog.md), [en/pattern-catalog.md](en/pattern-catalog.md)) и жёстких запретах, а здесь объяснено, откуда они и где их границы. Источники названы по имени в этом файле и в `LICENSE`. Здесь сказанное для любого языка; сведения о языке вопроса — в `detectors-and-sources.md` папки языка: [ru/detectors-and-sources.md](ru/detectors-and-sources.md) или [en/detectors-and-sources.md](en/detectors-and-sources.md). Читай этот файл и файл языка вопроса.
+Справочник для вопросов о детекторах AI-текста, о происхождении правил, о датировке слов. На саму правку этот файл не влияет: правила лежат в каталогах паттернов ([ru/pattern-catalog.md](ru/pattern-catalog.md), [en/pattern-catalog.md](en/pattern-catalog.md)) и жёстких запретах, а здесь объяснено, откуда они и где их границы. Здесь сказанное для любого языка; сведения о языке вопроса — в `detectors-and-sources.md` папки языка: [ru/detectors-and-sources.md](ru/detectors-and-sources.md) или [en/detectors-and-sources.md](en/detectors-and-sources.md). Читай этот файл и файл языка вопроса.
 
 ## Позиция скилла
 

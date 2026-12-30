@@ -4,7 +4,7 @@ description: >
   Процедуры и справочные значения для текста промптов к текущим моделям четырёх семейств: Claude (Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5), Gemini (Gemini 4 Carbon и Argon, 3.8 Flash, 3.6 Flash, 3.5 и 3.1 Flash-Lite), GPT (GPT-6 Astra, 6.1 Sol, 6.1 Terra, 6 Luna, 6 Sol, GPT-5.3-Codex) и Grok (Grok 4.7, 4.6, 4.5, 4.3, 4.20). Системный промпт или developer-сообщение; тексты Claude Code, Gemini CLI, Codex и Grok Build (CLAUDE.md, GEMINI.md, AGENTS.md, правила, скиллы, субагенты); инструкции ChatGPT; задание субагенту; описания функций и полей схем; проверить и улучшить промпт; перенести на другую версию внутри семейства; аудит на устаревшие приёмы; для Gemini, GPT и Grok — параметры запроса, связанные с текстом; для Claude — отладка на тестах. Официальные блоки вендоров дословно, с условием применения.
 when_to_use: >
   Когда пишут, правят, переносят или проверяют текст для модели Claude, Gemini, GPT или Grok. Примеры: «напиши системный промпт для агента», «улучши этот промпт», «почему модель игнорирует инструкцию», «перенеси промпт с Opus 5 на Opus 5.5», «системная инструкция для Gemini 3.8 Flash», «developer-сообщение для GPT-6.1 Sol», «напиши AGENTS.md для Codex», «системный промпт для Grok 4.7», «перенеси промпт с grok-4-fast на Grok 4.3», «проверь скиллы на устаревшие приёмы», prompt engineering, system prompt, thinking_level, reasoning.effort.
-version: 3.3.0
+version: 3.3.1
 created: 2026-11-09
 ---
 

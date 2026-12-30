@@ -23,7 +23,7 @@ when_to_use: >
   аудит анимаций», «анимация лагает», «сделай стаггер списка», «шторка со
   смахиванием», «как называется эффект, когда…», ease-out, cubic-bezier,
   prefers-reduced-motion, framer-motion, motion/react, AnimatePresence.
-version: 1.1.0
+version: 1.1.1
 created: 2026-11-06
 ---
 
